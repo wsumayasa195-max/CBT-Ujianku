@@ -82,3 +82,15 @@ Skenario A ≈ 3 menit (470 login dalam 60 detik); skenario B ≈ 15 menit (5 ge
 - Pengguna: peran **siswa** atau **guru** (admin dibuat manual). Gelombang kosong = dibagi rata 1–5 menurut urutan baris. Sandi kosong = dibuat otomatis; daftar kredensial bisa diunduh **sekali** setelah impor dan tidak disimpan di mana pun. Impor ±50 pengguna per ±30 detik, jadi 470 siswa ± 5 menit (jangan tutup halaman).
 - Pustaka SheetJS 0.20.3 dimuat dari cdn.sheetjs.com saat tombol dipakai (butuh internet).
 - Tempel Kode.gs terbaru → New version; salin isi ZIP ke repo → push → Ctrl+Shift+R.
+
+## K. Gambar pada soal & soal panjang
+- Editor **Bank Soal**: kolom **Gambar Pendukung** (JPG/PNG/WebP) untuk soal pilihan ganda, benar-salah, maupun esai. Gambar otomatis dikecilkan (±900 px, ≤ ±65 KB), disimpan di folder Drive **🖼️ UjianKu Gambar Soal**, dan hanya ditampilkan ke peserta yang soalnya memang termasuk ujiannya (tidak dibuka publik).
+- Batas teks satu soal naik menjadi **10.000 karakter** (±1.500–2.000 kata) dengan penghitung karakter. Cukup untuk wacana/cerita Bahasa Inggris atau Indonesia. Cache soal dipecah otomatis sehingga soal panjang tidak memperlambat ujian.
+- Langkah: tempel Kode.gs terbaru → New version; frontend: salin ZIP → push. Tidak perlu menjalankan fungsi setup baru (kolom gambar dibuat otomatis saat soal pertama berisi gambar disimpan). Footer harus menunjukkan **v2.5**.
+- Belum ada: gambar pada opsi jawaban, gambar lewat impor Excel (tambahkan lewat editor), satu wacana dipakai bersama beberapa soal.
+
+## L. Hapus data, Hasil Excel (KKM 65), palet rumus
+- **Hapus di setiap menu:** Pengguna, Mapel, Jadwal (tabel dengan kotak centang + **🗑 Hapus Terpilih**), Bank Soal (kotak centang pada daftar soal), CRM Kontak, Hasil Ujian, Template/Pejabat dokumen, dan Dokumen berstatus DITARIK. Bila data masih punya turunan (mis. mapel yang punya soal/jadwal, jadwal yang sudah ada hasil), sistem menjelaskan isinya dan meminta konfirmasi kedua sebelum ikut menghapus. Tidak bisa menghapus akun sendiri atau admin aktif terakhir. Dokumen yang sudah TERBIT harus ditarik dulu (demi jejak audit).
+- **Hasil Ujian:** filter ujian/kelas, tombol **⬇ Unduh Excel** (.xlsx, 2 lembar: Hasil dan Ringkasan). **KKM 65**: nilai ≥ 65 Lulus, di bawah 65 Remidi (berlaku di dashboard peserta dan laporan).
+- **Palet Simbol & Rumus** di editor Bank Soal: simbol (², √, π, ≤, ½, Δ, α…), rumus Matematika dan IPA siap sisip, tombol x² / x₂ untuk pangkat dan indeks, dan **✨ Rapikan rumus** (x^2 → x², H_2O → H₂O, sqrt( → √(, <= → ≤). Berupa teks Unicode, jadi tampil sama di HP, laptop, dan tidak butuh internet saat ujian.
+- Langkah: tempel Kode.gs terbaru → New version; frontend: salin ZIP → push. Footer harus menunjukkan **v2.6**.
