@@ -1,8 +1,9 @@
+window.APP_VER='2.8';
 const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const CFG=window.APP_CONFIG||{};let S={tok:localStorage.getItem('uk_tok')||'',user:JSON.parse(localStorage.getItem('uk_user')||'null')},E=null,mon=null;
 async function api(action,data,n){n=n||0;
   if(!CFG.GAS_URL||/GANTI|XXXX/.test(CFG.GAS_URL))throw new Error('Konfigurasi belum lengkap: isi GAS_URL di js/config.js');
-  try{const r=await fetch(CFG.GAS_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,token:S.tok,data})});const j=await r.json();window.LMS=j.ms;
+  try{const r=await fetch(CFG.GAS_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,token:S.tok,data})});const j=await r.json();window.LMS=j.ms;window.BEV=j.v;
     if(!j.success){if(action!=='login'&&/^Sesi (tidak valid|kedaluwarsa)/.test(j.message||'')){logout();loginView(j.message);}throw Object.assign(new Error(j.message),{app:1});}return j.data;}
   catch(e){if(e.app||n>=4)throw e;await new Promise(r=>setTimeout(r,1000*2**n+Math.random()*500));return api(action,data,n+1);}}
 const view=h=>{$('#app').innerHTML=h};
@@ -12,7 +13,7 @@ function loginView(msg){const un=localStorage.getItem('uk_un')||'';
 <section class="lg-r"><form id="lf" class="lg-card" autocomplete="on"><div class="lg-m"><div class="lg">U</div><b>UjianKu CBT</b></div><h1>Selamat Datang 👋</h1><p class="sv">Masuk untuk melanjutkan ke ujian atau dashboard Anda.</p><p class="err" id="le" role="alert">${esc(msg||'')}</p>
 <label for="u">Username</label><div class="fld">${ico('user',18)}<input id="u" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Masukkan username" value="${esc(un)}"></div>
 <label for="p">Kata sandi</label><div class="fld">${ico('lock',18)}<input id="p" name="password" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi"><button type="button" class="eye" id="eye" aria-label="Tampilkan kata sandi" aria-pressed="false">${ico('eye',20)}</button></div>
-<p class="caps" id="cp" hidden>⚠ Caps Lock aktif</p><label class="rm"><input type="checkbox" id="rm" ${un?'checked':''}> Ingat username saya</label><button type="submit" id="go" class="lg-btn">Masuk</button><p class="sv" style="text-align:center;margin-top:14px">Lupa sandi? Hubungi admin atau pengawas ujian.</p></form></section></div>`);
+<p class="caps" id="cp" hidden>⚠ Caps Lock aktif</p><label class="rm"><input type="checkbox" id="rm" ${un?'checked':''}> Ingat username saya</label><button type="submit" id="go" class="lg-btn">Masuk</button><p class="sv" style="text-align:center;margin-top:14px">Lupa sandi? Hubungi admin atau pengawas ujian.</p><p class="sv" style="text-align:center;margin-top:2px;opacity:.7">UjianKu CBT v${window.APP_VER}</p></form></section></div>`);
   const pw=$('#p'),eye=$('#eye');eye.onclick=()=>{const h=pw.type==='password';pw.type=h?'text':'password';eye.innerHTML=ico(h?'eyeoff':'eye',20);eye.setAttribute('aria-label',h?'Sembunyikan kata sandi':'Tampilkan kata sandi');eye.setAttribute('aria-pressed',String(h));pw.focus();};
   pw.addEventListener('keyup',e=>{$('#cp').hidden=!(e.getModifierState&&e.getModifierState('CapsLock'));});
   (un?pw:$('#u')).focus();
@@ -28,8 +29,8 @@ function tokenViewOld(msg){view(`${bar()}<div class="wrap"><div class="card hero
     try{const r=await api('mulai',{token:$('#t').value});try{await document.documentElement.requestFullscreen();}catch(_){}startExam(r);}catch(e){tokenView(e.message);}};}
 // ---------- ujian ----------
 function seed(str){let h=2166136261;for(const c of str){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}return()=>{h+=0x6D2B79F5;let t=Math.imul(h^h>>>15,1|h);t^=t+Math.imul(t^t>>>7,61|t);return((t^t>>>14)>>>0)/4294967296;};}
-function startExam(r){const bk=JSON.parse(localStorage.getItem('uk_bk_'+r.sesi.id)||'{}');
-  E={sesi:r.sesi,soal:r.soal,jw:Object.assign({},bk,r.sesi.jawaban),i:0,skew:r.sesi.now-Date.now(),dirty:false,done:false,lastV:0};
+function startExam(r){if(!r||!r.sesi||!r.soal)throw new Error('Respons server tidak lengkap. Pastikan backend sudah di-deploy sebagai New version.');if(!r.soal.length)throw new Error('Ujian ini belum memiliki soal. Hubungi pengawas/guru.');const bk=JSON.parse(localStorage.getItem('uk_bk_'+r.sesi.id)||'{}');
+  E={sesi:r.sesi,soal:r.soal,jw:Object.assign({},bk,r.sesi.jawaban),i:0,skew:r.sesi.now-Date.now(),dirty:false,done:false,lastV:0,img:{},imgp:{}};
   E.soal.forEach(q=>{const k=Object.keys(q.opsi);if(q.tipe==='pg'){const rnd=seed(E.sesi.id+q.id);for(let i=k.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[k[i],k[j]]=[k[j],k[i]];}}q.k=k;});
   window.addEventListener('blur',()=>viol('Pindah aplikasi / kehilangan fokus'));
   document.addEventListener('visibilitychange',()=>{if(document.hidden)viol('Pindah tab');});
@@ -38,12 +39,12 @@ function startExam(r){const bk=JSON.parse(localStorage.getItem('uk_bk_'+r.sesi.i
 const left=()=>E.sesi.selesai-(Date.now()+E.skew);
 function tick(){if(!E||!S.user||S.user.role!=='siswa'){stopExam();return;}const l=left(),el=$('#tm');if(l<=0){if(Date.now()>=(E.nt||0))finish(true);return;}if(!el)return;const s=Math.floor(l/1000);
   el.textContent=[Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(x=>String(x).padStart(2,'0')).join(':');el.className='timer'+(l<18e4?' d':l<6e5?' w':'');}
-function render(){const q=E.soal[E.i],a=E.jw[q.id]||{};
+function render(){const q=E.soal[E.i];if(!q){stopExam();return tokenView('Ujian ini belum memiliki soal. Hubungi pengawas/guru.');}const a=E.jw[q.id]||{};
   const pal=E.soal.map((x,i)=>`<button class="${(E.jw[x.id]||{}).r?'r':(E.jw[x.id]||{}).j?'a':''} ${i===E.i?'c':''}" onclick="go(${i})">${i+1}</button>`).join('');
   const body=q.tipe==='esai'?`<textarea id="es" oninput="ans(this.value)">${esc(a.j||'')}</textarea>`:q.k.map((k,n)=>`<button class="opt ${a.j===k?'on':''}" onclick="ans('${k}')"><b>${q.tipe==='pg'?String.fromCharCode(65+n):''}</b> ${esc(q.opsi[k])}</button>`).join('');
-  view(`${bar('<span id="tm" class="timer">--:--:--</span>')}<div class="wrap grid"><div class="card"><p class="sv">Soal ${E.i+1} dari ${E.soal.length}</p><p class="q">${esc(q.teks)}</p>${body}
+  view(`${bar('<span id="tm" class="timer">--:--:--</span>')}<div class="wrap grid"><div class="card"><p class="sv">Soal ${E.i+1} dari ${E.soal.length}</p><p class="q">${esc(q.teks)}</p>${imgHtml(q)}${body}
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="b2" ${E.i?'':'disabled'} onclick="go(E.i-1)">← Sebelumnya</button><button class="bw" onclick="rg()">${a.r?'Batal Ragu-ragu':'Tandai Ragu-ragu'}</button><button class="b2" ${E.i<E.soal.length-1?'':'disabled'} onclick="go(E.i+1)">Berikutnya →</button></div></div>
-<div><div class="card"><h2>Navigasi Soal</h2><div class="pal">${pal}</div><p class="sv" id="sv" style="margin-top:10px">Autosave aktif</p></div><button class="bd" style="width:100%" onclick="finish(false)">Kirim Ujian</button></div></div>`);tick();}
+<div><div class="card"><h2>Navigasi Soal</h2><div class="pal">${pal}</div><p class="sv" id="sv" style="margin-top:10px">Autosave aktif</p></div><button class="bd" style="width:100%" onclick="finish(false)">Kirim Ujian</button></div></div>`);tick();imgGet(E.i);setTimeout(()=>{if(E&&!E.done)imgGet(E.i+1);},1200);}
 const go=i=>{E.i=i;render();};
 function ans(v){const q=E.soal[E.i];E.jw[q.id]=Object.assign(E.jw[q.id]||{},{j:v});mark();if(q.tipe!=='esai')render();}
 function rg(){const q=E.soal[E.i];E.jw[q.id]=Object.assign(E.jw[q.id]||{},{r:!(E.jw[q.id]||{}).r});mark();render();}
@@ -72,3 +73,14 @@ async function monView(id){clearInterval(mon);const load=async()=>{if(document.h
 async function reopen(id){if(!confirm('Buka kembali sesi ini (+10 menit)?'))return;try{await api('bukaSesi',{sesiId:id,menit:10});admPage('monitor');}catch(e){alert(e.message);}}
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 verifOrHome();
+
+const imgTag=u=>`<img class="qi" src="${u}" alt="Gambar soal" draggable="false">`;
+function imgHtml(q){return`<div id="qimg">${!q.gambar?'':E.img[q.id]?imgTag(E.img[q.id]):'<p class="sv">Memuat gambar…</p>'}</div>`;}
+async function imgGet(i){const q=E&&E.soal[i];if(!q||!q.gambar||E.img[q.id]||E.imgp[q.id])return;E.imgp[q.id]=1;let ok=false;
+  try{const r=await api('gambar',{sesiId:E.sesi.id,soalId:q.id});if(!E)return;E.img[q.id]=r.uri;ok=true;}catch(e){if(E)E.imgp[q.id]=0;}
+  const cur=E&&E.soal[E.i],el=$('#qimg');if(cur&&el&&cur.id===q.id)el.innerHTML=ok?imgTag(E.img[q.id]):`<p class="err">Gambar gagal dimuat. <button class="b2" style="padding:2px 10px" onclick="imgGet(E.i)">Muat ulang gambar</button></p>`;}
+
+async function cekVersi(){try{const r=await fetch('./version.json?t='+Date.now(),{cache:'no-store'}),j=await r.json();
+  if(j.v&&j.v!==window.APP_VER&&!E&&!document.querySelector('.upd')){const b=document.createElement('div');b.className='upd';b.innerHTML='Versi baru tersedia ('+j.v+'). <button id="updb">Muat ulang sekarang</button>';document.body.appendChild(b);
+   $('#updb').onclick=async()=>{try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(x=>x.unregister()));const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)));}catch(_){}location.reload();};}}catch(_){}}
+cekVersi();setInterval(cekVersi,600000);
