@@ -1,0 +1,6 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pembersihan cache UjianKu</title></head>
+<body style="font-family:system-ui,sans-serif;max-width:480px;margin:10vh auto;padding:16px;text-align:center"><h2>Pembersihan cache UjianKu CBT</h2><p id="s">Memproses…</p>
+<script>(async()=>{const s=document.getElementById('s');try{if('serviceWorker'in navigator){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));}
+if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)));}
+let v='?';try{v=(await(await fetch('./version.json?t='+Date.now(),{cache:'no-store'})).json()).v;}catch(e){}
+s.innerHTML='✅ Selesai. Versi aplikasi di server: <b>'+v+'</b>.<br>Membuka aplikasi…';setTimeout(()=>location.replace('./?r='+Date.now()),1800);}catch(e){s.textContent='Selesai sebagian: '+e.message;}})();</script></body></html>

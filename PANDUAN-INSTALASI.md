@@ -94,3 +94,14 @@ Skenario A ≈ 3 menit (470 login dalam 60 detik); skenario B ≈ 15 menit (5 ge
 - **Hasil Ujian:** filter ujian/kelas, tombol **⬇ Unduh Excel** (.xlsx, 2 lembar: Hasil dan Ringkasan). **KKM 65**: nilai ≥ 65 Lulus, di bawah 65 Remidi (berlaku di dashboard peserta dan laporan).
 - **Palet Simbol & Rumus** di editor Bank Soal: simbol (², √, π, ≤, ½, Δ, α…), rumus Matematika dan IPA siap sisip, tombol x² / x₂ untuk pangkat dan indeks, dan **✨ Rapikan rumus** (x^2 → x², H_2O → H₂O, sqrt( → √(, <= → ≤). Berupa teks Unicode, jadi tampil sama di HP, laptop, dan tidak butuh internet saat ujian.
 - Langkah: tempel Kode.gs terbaru → New version; frontend: salin ZIP → push. Footer harus menunjukkan **v2.6**.
+
+## M. Memastikan pembaruan benar-benar terpasang
+1. **Cek versi:** halaman login menampilkan **UjianKu CBT v2.7**; footer dashboard menampilkan **App v… / Server v…**. Keduanya harus 2.7.
+2. **Bukti file terbaru:** buka `https://ALAMAT-ANDA/js/admin.js`, tekan Ctrl+F, cari `mathBar`. Bila tidak ditemukan, berkas di hosting **belum** diganti (masalahnya di langkah unggah, bukan di aplikasi).
+3. **Cara mengganti berkas:** ekstrak ZIP, salin **isi** folder `ujianku-cbt` (index.html, css, js, sw.js, manifest.json, version.json, ikon) ke **akar** repo, timpa berkas lama — kecuali `js/config.js` milik Anda. Jangan menaruh folder `ujianku-cbt` di dalam repo. Lalu `git add .` → `git commit -m "update"` → `git push`.
+4. **Vercel:** buka dashboard → tab Deployments → pastikan deploy terbaru berstatus **Ready** dan memuat commit Anda. Bila memakai unggah manual/CLI, deploy ulang.
+5. **Paksa muat ulang di browser:** F12 → Application → Service Workers → **Unregister**, lalu Storage → **Clear site data**, lalu Ctrl+Shift+R. Di HP: Pengaturan browser → hapus data situs.
+6. Mulai v2.7, bila ada versi baru, aplikasi menampilkan pita **"Versi baru tersedia — Muat ulang sekarang"** (tidak muncul saat ujian berlangsung).
+
+### Cara tercepat membersihkan versi lama (v2.8)
+Buka `https://ALAMAT-ANDA/reset.html`. Jika halaman **"Pembersihan cache UjianKu CBT"** muncul, berkas terbaru sudah terpasang: cache dihapus otomatis dan aplikasi terbuka kembali. Jika muncul **404/halaman tidak ditemukan**, berkas baru **belum terunggah** ke hosting — ulangi langkah 3–4 di atas. Nama berkas ZIP kini memuat nomor versi (`ujianku-cbt-frontend-v2.8.zip`) agar tidak tertukar dengan unduhan lama.
