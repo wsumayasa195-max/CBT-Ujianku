@@ -87,3 +87,15 @@ th{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
 .sqo{display:flex;gap:10px;align-items:center;border:1px solid var(--bd);border-radius:10px;padding:8px 10px;margin-bottom:8px}.sqo.key{border-color:#22A55B;background:#F0FDF4}.sqo input:not([type=radio]){margin:0;flex:1}
 .lt{width:26px;height:26px;border-radius:7px;background:#22A55B;display:grid;place-items:center;color:#fff;font-weight:700;font-size:12px;flex:none;font-family:var(--fd)}.sqo:not(.key) .lt{background:var(--bg);color:var(--mut)}
 .sqf{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--bd)}
+
+/* gambar soal */
+#qimg{margin:0 0 16px;text-align:center}.qi{max-width:100%;max-height:380px;border-radius:12px;border:1px solid var(--bd);background:#fff;user-select:none}
+.gbr img{max-width:100%;max-height:220px;border-radius:10px;border:1px solid var(--bd);display:block;margin-bottom:8px}
+.drop{border:2px dashed #b7c4ff;border-radius:12px;padding:16px;text-align:center;color:var(--p);font-weight:600;cursor:pointer;background:#F5F8FF}.drop:hover{background:#EEF2FF}
+.sqc p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+
+/* palet rumus */
+.mb{border:1px solid var(--bd);border-radius:12px;padding:10px;margin-bottom:8px;background:#FAFBFF}.mbt{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.mbt button{padding:3px 10px}
+.mbs{display:flex;flex-wrap:wrap;gap:4px;max-height:96px;overflow:auto}.sy{min-width:34px;height:34px;padding:0;background:#fff;color:var(--tx);border:1px solid var(--bd);font-size:16px;font-family:Inter,"Segoe UI Symbol",sans-serif}.sy:hover{background:var(--p);color:#fff}
+.mbf{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;max-height:150px;overflow:auto}.fm{display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:#fff;color:var(--tx);border:1px solid var(--bd);padding:6px 10px;font-weight:400}.fm b{font-size:11px;color:var(--mut);font-family:var(--fd)}.fm span{font-size:14px}.fm:hover{border-color:var(--p);background:#F5F8FF}
+.upd{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#0F1E42;color:#fff;padding:10px 16px;border-radius:12px;z-index:50;box-shadow:0 10px 25px -3px rgba(15,30,66,.4);display:flex;gap:12px;align-items:center}.upd button{padding:4px 12px;background:#1F4FD8}
