@@ -3,10 +3,10 @@ const CFG=window.APP_CONFIG||{};let S={tok:localStorage.getItem('uk_tok')||'',us
 async function api(action,data,n){n=n||0;
   if(!CFG.GAS_URL||/GANTI|XXXX/.test(CFG.GAS_URL))throw new Error('Konfigurasi belum lengkap: isi GAS_URL di js/config.js');
   try{const r=await fetch(CFG.GAS_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,token:S.tok,data})});const j=await r.json();window.LMS=j.ms;
-    if(!j.success)throw Object.assign(new Error(j.message),{app:1});return j.data;}
+    if(!j.success){if(action!=='login'&&/^Sesi (tidak valid|kedaluwarsa)/.test(j.message||'')){logout();loginView(j.message);}throw Object.assign(new Error(j.message),{app:1});}return j.data;}
   catch(e){if(e.app||n>=4)throw e;await new Promise(r=>setTimeout(r,1000*2**n+Math.random()*500));return api(action,data,n+1);}}
 const view=h=>{$('#app').innerHTML=h};
-function logout(){localStorage.removeItem('uk_tok');localStorage.removeItem('uk_user');clearInterval(mon);S={tok:'',user:null};loginView();}
+function logout(){stopExam();localStorage.removeItem('uk_tok');localStorage.removeItem('uk_user');clearInterval(mon);S={tok:'',user:null};loginView();}
 function loginView(msg){const un=localStorage.getItem('uk_un')||'';
   view(`<div class="lgn"><section class="lg-l"><div class="lg-brand"><div class="lg">U</div><div><b>UjianKu</b><small>EDUTEST CBT</small></div></div><h2>Ujian digital yang jujur, cepat, dan nyaman.</h2><p>Platform Computer-Based Test untuk sekolah: soal teracak, timer server, dan pengawasan real-time.</p><ul><li>✓ Penilaian otomatis & rekap instan</li><li>✓ Pemantauan pelanggaran real-time</li><li>✓ Bisa dipasang di HP seperti aplikasi</li></ul><i class="c1"></i><i class="c2"></i></section>
 <section class="lg-r"><form id="lf" class="lg-card" autocomplete="on"><div class="lg-m"><div class="lg">U</div><b>UjianKu CBT</b></div><h1>Selamat Datang 👋</h1><p class="sv">Masuk untuk melanjutkan ke ujian atau dashboard Anda.</p><p class="err" id="le" role="alert">${esc(msg||'')}</p>
@@ -36,7 +36,7 @@ function startExam(r){const bk=JSON.parse(localStorage.getItem('uk_bk_'+r.sesi.i
   document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&E&&!E.done)viol('Keluar layar penuh');});
   E.tm=setInterval(tick,1000);const loop=()=>{if(E&&!E.done){save();setTimeout(loop,30000+Math.random()*30000);}};setTimeout(loop,30000+Math.random()*30000);render();}
 const left=()=>E.sesi.selesai-(Date.now()+E.skew);
-function tick(){const l=left(),el=$('#tm');if(l<=0)return finish(true);if(!el)return;const s=Math.floor(l/1000);
+function tick(){if(!E||!S.user||S.user.role!=='siswa'){stopExam();return;}const l=left(),el=$('#tm');if(l<=0){if(Date.now()>=(E.nt||0))finish(true);return;}if(!el)return;const s=Math.floor(l/1000);
   el.textContent=[Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(x=>String(x).padStart(2,'0')).join(':');el.className='timer'+(l<18e4?' d':l<6e5?' w':'');}
 function render(){const q=E.soal[E.i],a=E.jw[q.id]||{};
   const pal=E.soal.map((x,i)=>`<button class="${(E.jw[x.id]||{}).r?'r':(E.jw[x.id]||{}).j?'a':''} ${i===E.i?'c':''}" onclick="go(${i})">${i+1}</button>`).join('');
@@ -49,8 +49,12 @@ function ans(v){const q=E.soal[E.i];E.jw[q.id]=Object.assign(E.jw[q.id]||{},{j:v
 function rg(){const q=E.soal[E.i];E.jw[q.id]=Object.assign(E.jw[q.id]||{},{r:!(E.jw[q.id]||{}).r});mark();render();}
 function mark(){E.dirty=true;localStorage.setItem('uk_bk_'+E.sesi.id,JSON.stringify(E.jw));}
 async function save(){if(!E||!E.dirty)return;E.dirty=false;try{const r=await api('simpan',{sesiId:E.sesi.id,jawab:E.jw});if(r.status!=='berjalan')endView(r.status);const s=$('#sv');if(s)s.textContent='✓ Tersimpan '+new Date().toLocaleTimeString('id-ID');}catch(e){E.dirty=true;const s=$('#sv');if(s)s.textContent='⚠ Belum tersimpan, mencoba lagi…';}}
-async function finish(auto){if(!auto&&!confirm('Kirim ujian sekarang? Jawaban tidak dapat diubah lagi.'))return;if(E.done)return;
-  try{const r=await api('kirim',{sesiId:E.sesi.id,jawab:E.jw});endView(r.status,auto);}catch(e){alert('Gagal mengirim: '+e.message+'. Coba lagi.');}}
+async function finish(auto){if(!E||E.done||E.busy)return;if(!auto&&!confirm('Kirim ujian sekarang? Jawaban tidak dapat diubah lagi.'))return;E.busy=true;
+  try{const r=await api('kirim',{sesiId:E.sesi.id,jawab:E.jw});E.busy=false;endView(r.status,auto);}
+  catch(e){if(!E)return;E.busy=false;if(e.app&&/Sesi ujian tidak ditemukan/.test(e.message)){stopExam();return home();}
+    if(auto){E.retry=(E.retry||0)+1;E.nt=Date.now()+Math.min(30000,2000*2**E.retry);const v=$('#sv');if(v)v.textContent='⚠ Waktu habis, mengirim ulang…';if(E.retry>6){stopExam();home();}}
+    else alert('Gagal mengirim: '+String(e.message).replace(/\.+$/,'')+'. Coba lagi.');}}
+function stopExam(){if(E){E.done=true;clearInterval(E.tm);}E=null;try{if(document.fullscreenElement)document.exitFullscreen();}catch(_){}const m=$('#modal');if(m)m.className='';}
 function endView(st,auto){E.done=true;clearInterval(E.tm);localStorage.removeItem('uk_bk_'+E.sesi.id);try{document.exitFullscreen();}catch(_){}$('#modal').className='';
   const pel=st==='terkirim otomatis'&&!auto&&left()>0;
   view(`${bar()}<div class="wrap"><div class="card narrow" style="text-align:center"><h1>${pel?'⛔ Ujian Dihentikan':'✅ Ujian Terkirim'}</h1><p style="margin:12px 0">${pel?'Ujian diakhiri otomatis karena batas pelanggaran tercapai. Jawaban yang tersimpan telah dikirim.':'Jawaban Anda telah dikirim. Terima kasih.'}</p><button onclick="home()">Kembali ke Dashboard</button></div></div>`);}
