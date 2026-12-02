@@ -105,3 +105,6 @@ th{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
 
 .aig{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0 12px}.aic{display:flex;flex-wrap:wrap;gap:6px 18px;margin:6px 0}
 .pvc{border:1px solid var(--bd);border-radius:12px;padding:10px;margin-bottom:8px;background:#fff}.pvc.bad{background:#FFF7F7}.pvc details{margin-top:4px}
+
+.pvi{max-width:100%;max-height:300px;border:1px solid var(--bd);border-radius:10px;margin:6px 0;background:#fff;display:block}
+.qi{max-height:none!important}
