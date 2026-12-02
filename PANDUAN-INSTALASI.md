@@ -130,3 +130,7 @@ Buka `https://ALAMAT-ANDA/reset.html`. Jika halaman **"Pembersihan cache UjianKu
 - **Impor Word** juga diperbaiki: pilihan A–D otomatis dari daftar berhuruf/angka Word terbaca, pangkat/indeks dipertahankan, dan soal yang pilihannya berisi rumus ditandai merah dengan saran memakai Impor PDF.
 - **PDF hasil pindai/foto** (tidak ada teks) tidak didukung. Pustaka pdf.js 3.11.174 dimuat dari cdnjs saat tombol dipakai.
 - Langkah pasang: tempel Kode.gs terbaru → New version; frontend: salin ZIP v3.1 → push → `/reset.html`. Login menampilkan **v3.1**.
+
+## Q. Perbaikan v3.2
+- **Soal tidak bisa disimpan** ("ensureGambarCol_ is not defined"): sudah diperbaiki di Kode.gs — **wajib** tempel Kode.gs terbaru dan Deploy sebagai New version. Footer harus menunjukkan **Server v3.2**.
+- **Impor Word mode gambar:** di 📄 Impor Word pilih **Mode gambar**. Word dikirim ke server, diubah ke PDF dengan konversi bawaan Google Drive, lalu tiap soal disimpan sebagai gambar (rumus dan gambar tampil apa adanya). Hasil konversi Google bisa sedikit berbeda dari tampilan Word; periksa pratinjau. Bila konversi gagal, simpan dari Word sebagai PDF dan pakai 📑 Impor PDF. File sementara di Drive dihapus otomatis.
