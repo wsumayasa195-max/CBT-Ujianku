@@ -105,3 +105,28 @@ Skenario A ≈ 3 menit (470 login dalam 60 detik); skenario B ≈ 15 menit (5 ge
 
 ### Cara tercepat membersihkan versi lama (v2.8)
 Buka `https://ALAMAT-ANDA/reset.html`. Jika halaman **"Pembersihan cache UjianKu CBT"** muncul, berkas terbaru sudah terpasang: cache dihapus otomatis dan aplikasi terbuka kembali. Jika muncul **404/halaman tidak ditemukan**, berkas baru **belum terunggah** ke hosting — ulangi langkah 3–4 di atas. Nama berkas ZIP kini memuat nomor versi (`ujianku-cbt-frontend-v2.8.zip`) agar tidak tertukar dengan unduhan lama.
+
+## N. Deteksi soal ganda & cari No. soal (v2.9)
+- **Soal ganda ditolak:** saat mengetik, peringatan merah muncul bila soal **sama persis** atau **sangat mirip (≥ 90%)** dengan soal lain pada mapel yang sama, lengkap dengan nomor soalnya dan tombol *Lihat soal itu*. Soal tidak dapat disimpan sampai diubah. Pada pilihan ganda, **pilihan jawaban ikut dibandingkan**, jadi soal dengan kalimat pembuka sama tetapi pilihan berbeda tetap boleh. Server juga memeriksa (tidak bisa dilewati), dan **impor Excel** melewati baris ganda dengan keterangan nomor barisnya.
+- **Cari No. soal:** kolom "Ke No. soal" (Enter): `12` membuka soal No. 12 langsung di editor; `5-10` menampilkan soal No. 5 sampai 10. Nomor mengikuti urutan soal dalam mapel dan tetap sama walau daftar disaring.
+- **Perbaiki salah ketik:** tombol **‹ Sebelumnya / Berikutnya ›** di editor untuk menelusuri soal satu per satu; sistem memperingatkan bila ada perubahan yang belum disimpan saat pindah soal.
+- Langkah: tempel Kode.gs terbaru → New version; frontend: salin ZIP v2.9 → push → buka `/reset.html`. Login menampilkan **v2.9**.
+
+## O. Impor soal dari Word & pembuatan soal dengan AI (v3.0)
+**Impor Word (.docx):** Bank Soal → **📄 Impor Word** → unduh **template Word** → isi → unggah. Format: `1. teks soal`, pilihan `A.`–`E.` (satu baris per pilihan), lalu baris `Kunci: B`. Soal tanpa pilihan dianggap esai; dua pilihan "Benar/Salah" dianggap benar-salah. Daftar kunci di akhir dokumen (`Kunci jawaban: 1. B 2. C …`) juga dibaca. Sebelum disimpan Anda melihat **pratinjau** (siap / kunci tidak ketemu / duplikat) dan memilih soal mana yang disimpan. Tulis wacana di dalam soalnya sendiri; jangan memakai tabel/gambar. Pustaka pembaca Word (mammoth 1.8.0) dimuat dari jsDelivr saat tombol dipakai.
+
+**Buat soal dengan AI:** Bank Soal → **🤖 Buat dengan AI** → pilih penyedia (Gemini / ChatGPT / Claude), isi judul, materi/topik, CP, TP, kelas, semester, tipe soal, level C1–C6, tingkat kesulitan (mudah/sedang/sulit), jumlah. Hasilnya **draf** dengan pembahasan; guru memeriksa lalu memilih soal yang disimpan (duplikat otomatis ditandai).
+1. Admin: menu **Pengaturan AI** → isi kunci API penyedia yang dipakai (Gemini: aistudio.google.com/apikey · OpenAI: platform.openai.com/api-keys · Anthropic: console.anthropic.com). Kunci hanya disimpan di Script Properties dan tidak pernah dikirim ke browser. Nama model bisa diganti di halaman yang sama bila penyedia merilis versi baru.
+2. Batas: maks. 20 soal per permintaan dan 10 permintaan per pengguna per jam. Pemakaian ditagih oleh penyedia AI sesuai akun Anda.
+3. **Wajib diperiksa guru:** AI dapat keliru pada fakta maupun kunci jawaban. Materi/CP/TP yang diketik dikirim ke penyedia AI yang dipilih; jangan memasukkan data pribadi siswa.
+4. Langkah pasang: tempel Kode.gs terbaru → New version; frontend: salin ZIP v3.0 (termasuk `template-soal.docx`) → push → buka `/reset.html`.
+
+## P. Impor PDF untuk soal Matematika/IPA (v3.1)
+- **Mengapa PDF:** rumus Word (equation), pecahan bertumpuk, akar, dan gambar tidak bisa dibaca dari berkas .docx, sehingga soal Matematika terpotong. PDF menyimpan tampilan apa adanya.
+- **Cara:** di Word pilih **File → Simpan sebagai → PDF**, lalu Bank Soal → **📑 Impor PDF**. Format penulisan tetap sama dengan template: nomor soal, pilihan A–E, lalu baris `Kunci: B` di bawah soal. Nomor dengan atau tanpa titik (`12.` / `12`) terbaca.
+- **Mode gambar (disarankan):** tiap soal (kalimat soal, rumus, gambar, dan pilihan A–D) disimpan sebagai **satu gambar**; baris kunci **tidak** ikut ke gambar. Peserta melihat gambar soal dan menjawab dengan tombol A–D. Soal bergambar tidak dibandingkan lewat teks pada deteksi soal ganda. Teks pada soal bergambar tidak dapat dicari; kunci tetap bisa diubah di editor.
+- **Mode teks:** soal dibaca sebagai teks (pangkat/indeks menjadi ², ₂). Hanya cocok bila soal tidak berisi rumus bertumpuk.
+- **Pratinjau** menampilkan gambar tiap soal; periksa bahwa rumus terlihat jelas, lalu pilih soal yang disimpan. Gambar dikecilkan otomatis (±1000 px, ≤ ±70 KB) dan diunggah ke Drive saat Anda menekan **Simpan**.
+- **Impor Word** juga diperbaiki: pilihan A–D otomatis dari daftar berhuruf/angka Word terbaca, pangkat/indeks dipertahankan, dan soal yang pilihannya berisi rumus ditandai merah dengan saran memakai Impor PDF.
+- **PDF hasil pindai/foto** (tidak ada teks) tidak didukung. Pustaka pdf.js 3.11.174 dimuat dari cdnjs saat tombol dipakai.
+- Langkah pasang: tempel Kode.gs terbaru → New version; frontend: salin ZIP v3.1 → push → `/reset.html`. Login menampilkan **v3.1**.
