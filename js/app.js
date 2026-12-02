@@ -1,4 +1,4 @@
-window.APP_VER='3.1';
+window.APP_VER='3.2';
 const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const CFG=window.APP_CONFIG||{};let S={tok:localStorage.getItem('uk_tok')||'',user:JSON.parse(localStorage.getItem('uk_user')||'null')},E=null,mon=null;
 async function api(action,data,n){n=n||0;
