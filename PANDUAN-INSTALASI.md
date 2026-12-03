@@ -134,3 +134,15 @@ Buka `https://ALAMAT-ANDA/reset.html`. Jika halaman **"Pembersihan cache UjianKu
 ## Q. Perbaikan v3.2
 - **Soal tidak bisa disimpan** ("ensureGambarCol_ is not defined"): sudah diperbaiki di Kode.gs — **wajib** tempel Kode.gs terbaru dan Deploy sebagai New version. Footer harus menunjukkan **Server v3.2**.
 - **Impor Word mode gambar:** di 📄 Impor Word pilih **Mode gambar**. Word dikirim ke server, diubah ke PDF dengan konversi bawaan Google Drive, lalu tiap soal disimpan sebagai gambar (rumus dan gambar tampil apa adanya). Hasil konversi Google bisa sedikit berbeda dari tampilan Word; periksa pratinjau. Bila konversi gagal, simpan dari Word sebagai PDF dan pakai 📑 Impor PDF. File sementara di Drive dihapus otomatis.
+
+## R. Galat "Penyedia AI menolak permintaan" (v3.3)
+- Pesan **429 "You have no credits remaining"** berarti kunci OpenAI **diterima**, tetapi akun API-nya belum punya saldo. API OpenAI memakai saldo prabayar yang **terpisah** dari langganan ChatGPT Plus: isi di platform.openai.com/settings/organization/billing. Alternatif: gunakan **Gemini** (aistudio.google.com/apikey; umumnya tersedia kuota gratis terbatas) atau **Claude** (console.anthropic.com, perlu kredit).
+- Mulai v3.3 pesan galat dijelaskan dalam bahasa Indonesia (kunci salah, saldo habis, model tidak dikenali), disertai tombol **"Coba dengan penyedia lain"**. Permintaan yang gagal tidak lagi menghabiskan jatah 10 permintaan per jam.
+- Di **Pengaturan AI** ada tombol **🔌 Tes koneksi** per penyedia untuk memastikan kunci dan saldo bekerja sebelum dipakai guru. Simpan kunci dulu, baru tes.
+- Tempel Kode.gs terbaru → New version; frontend: salin ZIP v3.3 → push → `/reset.html`.
+
+## S. Tampilan Situs: favicon, logo, nama, warna (v3.4)
+- Menu admin **Tampilan Situs**: **unggah gambar** (PNG/JPG/WebP, dipotong persegi otomatis) atau **pilih ikon bawaan** (🎓 📝 🏫 📚 ✅ 🧠 💡 ⭐ atau inisial nama), atur **nama situs** (judul tab) dan **warna tema** browser HP, lalu **Simpan**. Ikon dipakai sebagai favicon tab, ikon layar utama iOS, dan logo kotak di sidebar/halaman login. Tersimpan di server (folder gambar Drive), sehingga berlaku di semua perangkat; versi tersimpan di browser agar tampil instan.
+- Berkas ZIP kini membawa ikon bawaan baru (`favicon.ico`, `favicon-32.png`, `icon-192.png`, `icon-512.png`) sehingga tab tidak lagi polos walau belum ada ikon kustom.
+- **Ikon aplikasi PWA** yang sudah dipasang di layar utama HP memakai `manifest.json` statis. Untuk menggantinya: di halaman Tampilan Situs klik **⬇ Unduh ikon untuk aplikasi HP**, lalu timpa `icon-192.png` dan `icon-512.png` di repo dan push. Pengguna perlu memasang ulang aplikasinya agar ikon berubah.
+- **Tombol "Kembali ke bawaan"** menghapus ikon kustom dan nama. Tempel Kode.gs terbaru → New version; frontend: salin ZIP v3.4 → push → `/reset.html`.
