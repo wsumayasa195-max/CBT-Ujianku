@@ -1,4 +1,4 @@
-window.APP_VER='3.2';
+window.APP_VER='3.4';
 const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const CFG=window.APP_CONFIG||{};let S={tok:localStorage.getItem('uk_tok')||'',user:JSON.parse(localStorage.getItem('uk_user')||'null')},E=null,mon=null;
 async function api(action,data,n){n=n||0;
@@ -6,7 +6,8 @@ async function api(action,data,n){n=n||0;
   try{const r=await fetch(CFG.GAS_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,token:S.tok,data})});const j=await r.json();window.LMS=j.ms;window.BEV=j.v;
     if(!j.success){if(action!=='login'&&/^Sesi (tidak valid|kedaluwarsa)/.test(j.message||'')){logout();loginView(j.message);}throw Object.assign(new Error(j.message),{app:1});}return j.data;}
   catch(e){if(e.app||n>=4)throw e;await new Promise(r=>setTimeout(r,1000*2**n+Math.random()*500));return api(action,data,n+1);}}
-const view=h=>{$('#app').innerHTML=h};
+let BR=null;try{BR=JSON.parse(localStorage.getItem('uk_brand')||'null');}catch(_){}
+const view=h=>{$('#app').innerHTML=h;applyBrand(BR);};
 function logout(){stopExam();localStorage.removeItem('uk_tok');localStorage.removeItem('uk_user');clearInterval(mon);S={tok:'',user:null};loginView();}
 function loginView(msg){const un=localStorage.getItem('uk_un')||'';
   view(`<div class="lgn"><section class="lg-l"><div class="lg-brand"><div class="lg">U</div><div><b>UjianKu</b><small>EDUTEST CBT</small></div></div><h2>Ujian digital yang jujur, cepat, dan nyaman.</h2><p>Platform Computer-Based Test untuk sekolah: soal teracak, timer server, dan pengawasan real-time.</p><ul><li>✓ Penilaian otomatis & rekap instan</li><li>✓ Pemantauan pelanggaran real-time</li><li>✓ Bisa dipasang di HP seperti aplikasi</li></ul><i class="c1"></i><i class="c2"></i></section>
@@ -84,3 +85,9 @@ async function cekVersi(){try{const r=await fetch('./version.json?t='+Date.now()
   if(j.v&&j.v!==window.APP_VER&&!E&&!document.querySelector('.upd')){const b=document.createElement('div');b.className='upd';b.innerHTML='Versi baru tersedia ('+j.v+'). <button id="updb">Muat ulang sekarang</button>';document.body.appendChild(b);
    $('#updb').onclick=async()=>{try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(x=>x.unregister()));const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)));}catch(_){}location.reload();};}}catch(_){}}
 cekVersi();setInterval(cekVersi,600000);
+
+function applyBrand(b){if(!b)return;
+ if(b.ikon){document.querySelectorAll('link[rel~=icon],link[rel=apple-touch-icon]').forEach(x=>x.remove());['icon','apple-touch-icon'].forEach(r=>{const l=document.createElement('link');l.rel=r;l.href=b.ikon;document.head.appendChild(l);});document.querySelectorAll('.lg').forEach(e=>{e.textContent='';e.style.background='url('+b.ikon+') center/cover';});}
+ if(b.nama)document.title=b.nama;if(b.tema){const m=document.querySelector('meta[name=theme-color]');if(m)m.content=b.tema;}}
+async function muatBrand(paksa){try{const b=await api('branding',{v:paksa?0:(BR||{}).v||0},4);if(b&&!b.same){BR=b;localStorage.setItem('uk_brand',JSON.stringify(b));applyBrand(b);}}catch(_){}}
+muatBrand();
