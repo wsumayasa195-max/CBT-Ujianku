@@ -146,3 +146,9 @@ Buka `https://ALAMAT-ANDA/reset.html`. Jika halaman **"Pembersihan cache UjianKu
 - Berkas ZIP kini membawa ikon bawaan baru (`favicon.ico`, `favicon-32.png`, `icon-192.png`, `icon-512.png`) sehingga tab tidak lagi polos walau belum ada ikon kustom.
 - **Ikon aplikasi PWA** yang sudah dipasang di layar utama HP memakai `manifest.json` statis. Untuk menggantinya: di halaman Tampilan Situs klik **⬇ Unduh ikon untuk aplikasi HP**, lalu timpa `icon-192.png` dan `icon-512.png` di repo dan push. Pengguna perlu memasang ulang aplikasinya agar ikon berubah.
 - **Tombol "Kembali ke bawaan"** menghapus ikon kustom dan nama. Tempel Kode.gs terbaru → New version; frontend: salin ZIP v3.4 → push → `/reset.html`.
+
+## T. Kegiatan ujian & jam ujian (v3.5)
+- **Jadwal Ujian** kini memuat **Kegiatan ujian**: **PH** (Penilaian Harian), **ASAS** (Asesmen Sumatif Akhir Semester), **US** (Ujian Sekolah), **ASAT** (Asesmen Sumatif Akhir Tahun). Kegiatan tampil di tabel jadwal, dashboard peserta, dropdown Monitoring, serta menjadi kolom dan filter di **Hasil Ujian** (termasuk Excel).
+- **Waktu ujian**: pilih **tanggal**, lalu **pilihan jam** siap pakai (mis. 08.00 s/d 09.30, 07.30–09.00, 09.45–11.15, 10.00–11.30, 11.30–13.00, 13.00–14.30) atau atur sendiri jam mulai dan jam selesai. **Durasi dihitung otomatis** dari selisih jam. **Zona waktu** dapat dipilih (**WITA** bawaan, WIB, WIT) sehingga jam tidak bergeser bila admin memakai perangkat di zona lain; peserta melihat jam sesuai zona jadwal.
+- Jadwal lama tetap berjalan (dianggap WITA, kegiatan PH) dan dapat dibuka dengan tombol Ubah untuk melengkapi. Kolom baru `kegiatan` dan `zona` di sheet Jadwal dibuat otomatis saat jadwal pertama disimpan.
+- Tempel Kode.gs terbaru → New version; frontend: salin ZIP v3.5 → push → `/reset.html`. Login menampilkan **v3.5**.
