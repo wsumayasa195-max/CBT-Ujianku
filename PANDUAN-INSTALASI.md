@@ -152,3 +152,10 @@ Buka `https://ALAMAT-ANDA/reset.html`. Jika halaman **"Pembersihan cache UjianKu
 - **Waktu ujian**: pilih **tanggal**, lalu **pilihan jam** siap pakai (mis. 08.00 s/d 09.30, 07.30–09.00, 09.45–11.15, 10.00–11.30, 11.30–13.00, 13.00–14.30) atau atur sendiri jam mulai dan jam selesai. **Durasi dihitung otomatis** dari selisih jam. **Zona waktu** dapat dipilih (**WITA** bawaan, WIB, WIT) sehingga jam tidak bergeser bila admin memakai perangkat di zona lain; peserta melihat jam sesuai zona jadwal.
 - Jadwal lama tetap berjalan (dianggap WITA, kegiatan PH) dan dapat dibuka dengan tombol Ubah untuk melengkapi. Kolom baru `kegiatan` dan `zona` di sheet Jadwal dibuat otomatis saat jadwal pertama disimpan.
 - Tempel Kode.gs terbaru → New version; frontend: salin ZIP v3.5 → push → `/reset.html`. Login menampilkan **v3.5**.
+
+## U. Menu Profil untuk admin, guru, dan siswa (v3.6)
+- Menu **Profil** kini ada untuk semua peran. Kartu kiri: **foto profil**, nama (dengan gelar), username, level, tombol **🔒 Ubah Password**, dan **Ganti Foto Profile** (.jpg/.jpeg/.png, maks. 1 MB; otomatis dipotong persegi dan dikecilkan). Kartu kanan **DETAIL DATA GURU / SISWA / ADMIN**: Guru/Admin — Nama, Gelar Depan, Gelar Belakang, L/P, TTL, NIP, NUPTK, email, Alamat; Siswa — Nama, L/P, TTL, NIS, NISN, Kelas, email, Alamat. Tombol **✏️ Ubah Data** untuk melengkapi. Nama, username/NIS, dan kelas diubah admin lewat menu Pengguna.
+- **Ubah Password:** kata sandi lama + baru (minimal 8 karakter); dikunci 15 menit setelah 5 kali salah.
+- **Foto** tampil juga di pojok kanan atas. Disimpan di Drive (folder gambar) dan hanya dapat dilihat pemiliknya dan admin.
+- **Admin:** di menu **Pengguna** ada tombol **Profil** per baris untuk melihat dan melengkapi data serta foto pengguna lain.
+- Sheet **Profil** dibuat otomatis saat pertama dipakai. Tempel Kode.gs terbaru → New version; frontend: salin ZIP v3.6 → push → `/reset.html`.
