@@ -1,4 +1,4 @@
-window.APP_VER='3.6';
+window.APP_VER='3.7';
 const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const CFG=window.APP_CONFIG||{};let S={tok:localStorage.getItem('uk_tok')||'',user:JSON.parse(localStorage.getItem('uk_user')||'null')},E=null,mon=null;
 async function api(action,data,n){n=n||0;
@@ -9,19 +9,31 @@ async function api(action,data,n){n=n||0;
 let BR=null;try{BR=JSON.parse(localStorage.getItem('uk_brand')||'null');}catch(_){}
 const view=h=>{$('#app').innerHTML=h;applyBrand(BR);};
 function logout(){stopExam();localStorage.removeItem('uk_tok');localStorage.removeItem('uk_user');clearInterval(mon);S={tok:'',user:null};loginView();}
+const LXSVG=`<svg class="lxi" viewBox="0 0 280 230" aria-hidden="true"><circle cx="140" cy="118" r="98" fill="#fff" opacity=".13"/><ellipse cx="140" cy="206" rx="112" ry="9" fill="#0b2f7a" opacity=".35"/><ellipse cx="205" cy="214" rx="46" ry="4" fill="#fff" opacity=".3"/><ellipse cx="62" cy="214" rx="36" ry="4" fill="#fff" opacity=".3"/>
+<g><rect x="26" y="176" width="86" height="15" rx="3" fill="#fff"/><rect x="26" y="176" width="86" height="4" fill="#BFD4FF"/><rect x="32" y="160" width="76" height="15" rx="3" fill="#7fb0ff"/><rect x="32" y="160" width="76" height="4" fill="#4f8df5"/><rect x="38" y="145" width="68" height="14" rx="3" fill="#fff"/><rect x="38" y="145" width="68" height="4" fill="#BFD4FF"/></g>
+<g><rect x="30" y="96" width="14" height="46" rx="2" fill="#dbe8ff"/><path d="M30 106h7M30 114h7M30 122h7M30 130h7" stroke="#4f8df5" stroke-width="1.5"/></g>
+<g><path d="M58 142c-16-4-22-18-14-30 6 10 14 14 20 16-2-10 2-20 12-26-2 14 0 24 6 32" fill="#22A55B"/><path d="M70 142c14-6 20-18 14-30-6 8-12 12-18 12" fill="#34c477"/></g>
+<g><rect x="114" y="62" width="82" height="128" rx="12" fill="#0b2f7a"/><rect x="119" y="68" width="72" height="116" rx="8" fill="#fff"/><rect x="119" y="68" width="72" height="116" rx="8" fill="#EAF1FF"/>
+<circle cx="155" cy="108" r="17" fill="#FFD84D"/><rect x="148" y="123" width="14" height="9" rx="2" fill="#b8c4d8"/><path d="M148 100l7 9 7-9M155 109v8" stroke="#F59E0B" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M119 160c14-10 22 6 36-2s22-4 36 4v22H119z" fill="#4f8df5"/><path d="M119 170c16-8 24 4 36-2s24-2 36 4v12H119z" fill="#1F4FD8"/></g>
+<g><path d="M155 50l-42 17 42 17 42-17z" fill="#12356b"/><path d="M133 77v14c0 6 10 11 22 11s22-5 22-11V77l-22 9z" fill="#1F4FD8"/><path d="M197 67v22" stroke="#FFD84D" stroke-width="2.5"/><circle cx="197" cy="92" r="3.5" fill="#FFD84D"/></g>
+<g><path d="M214 178V98" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M215 98l30 8-30 10z" fill="#F59E0B"/></g>
+<g><path d="M178 200c14-10 28-10 40 0 12-10 26-10 40 0v-14c-14-10-28-10-40 0-12-10-26-10-40 0z" fill="#fff"/><path d="M218 186v14" stroke="#BFD4FF" stroke-width="2"/></g></svg>`;
 function loginView(msg){const un=localStorage.getItem('uk_un')||'';
-  view(`<div class="lgn"><section class="lg-l"><div class="lg-brand"><div class="lg">U</div><div><b>UjianKu</b><small>EDUTEST CBT</small></div></div><h2>Ujian digital yang jujur, cepat, dan nyaman.</h2><p>Platform Computer-Based Test untuk sekolah: soal teracak, timer server, dan pengawasan real-time.</p><ul><li>✓ Penilaian otomatis & rekap instan</li><li>✓ Pemantauan pelanggaran real-time</li><li>✓ Bisa dipasang di HP seperti aplikasi</li></ul><i class="c1"></i><i class="c2"></i></section>
-<section class="lg-r"><form id="lf" class="lg-card" autocomplete="on"><div class="lg-m"><div class="lg">U</div><b>UjianKu CBT</b></div><h1>Selamat Datang 👋</h1><p class="sv">Masuk untuk melanjutkan ke ujian atau dashboard Anda.</p><p class="err" id="le" role="alert">${esc(msg||'')}</p>
-<label for="u">Username</label><div class="fld">${ico('user',18)}<input id="u" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Masukkan username" value="${esc(un)}"></div>
-<label for="p">Kata sandi</label><div class="fld">${ico('lock',18)}<input id="p" name="password" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi"><button type="button" class="eye" id="eye" aria-label="Tampilkan kata sandi" aria-pressed="false">${ico('eye',20)}</button></div>
-<p class="caps" id="cp" hidden>⚠ Caps Lock aktif</p><label class="rm"><input type="checkbox" id="rm" ${un?'checked':''}> Ingat username saya</label><button type="submit" id="go" class="lg-btn">Masuk</button><p class="sv" style="text-align:center;margin-top:14px">Lupa sandi? Hubungi admin atau pengawas ujian.</p><p class="sv" style="text-align:center;margin-top:2px;opacity:.7">UjianKu CBT v${window.APP_VER}</p></form></section></div>`);
+  view(`<div class="lx"><i class="lxc a"></i><i class="lxc b"></i><div class="lxs"><section class="lxl"><div class="lx-brand"><span class="lg">U</span><b>UjianKu CBT</b></div><h2>Ujian Online</h2><p>Platform ujian berbasis komputer yang jujur, cepat, dan nyaman: soal teracak, timer dari server, dan pengawasan real-time.</p>${LXSVG}</section>
+<section class="lxr"><form id="lf" autocomplete="on"><h3>LOGIN PENGGUNA</h3><p class="lxw">Selamat datang di UjianKu CBT</p><p class="err" id="le" role="alert">${esc(msg||'')}</p>
+<div class="pill-in">${ico('user',18)}<input id="u" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Username" value="${esc(un)}"></div>
+<div class="pill-in">${ico('lock',18)}<input id="p" name="password" type="password" autocomplete="current-password" placeholder="Password"><button type="button" class="eye" id="eye" aria-label="Tampilkan kata sandi" aria-pressed="false">${ico('eye',20)}</button></div>
+<p class="caps" id="cp" hidden>⚠ Caps Lock aktif</p><div class="lxrow"><label class="rm"><input type="checkbox" id="rm" ${un?'checked':''}> Ingat saya</label><a href="#" onclick="lupaSandi();return false">Lupa password?</a></div>
+<button type="submit" id="go" class="lx-btn">LOGIN</button><p class="lxn">Belum memiliki akun? Hubungi admin sekolah.</p><p class="lxv">UjianKu CBT v${window.APP_VER}</p></form></section></div></div>`);
   const pw=$('#p'),eye=$('#eye');eye.onclick=()=>{const h=pw.type==='password';pw.type=h?'text':'password';eye.innerHTML=ico(h?'eyeoff':'eye',20);eye.setAttribute('aria-label',h?'Sembunyikan kata sandi':'Tampilkan kata sandi');eye.setAttribute('aria-pressed',String(h));pw.focus();};
   pw.addEventListener('keyup',e=>{$('#cp').hidden=!(e.getModifierState&&e.getModifierState('CapsLock'));});
   (un?pw:$('#u')).focus();
   $('#lf').onsubmit=async e=>{e.preventDefault();const b=$('#go'),u=$('#u').value.trim();if(!u||!pw.value){$('#le').textContent='Username dan kata sandi wajib diisi.';return;}
-    b.disabled=true;b.innerHTML='<span class="sp"></span> Memproses…';$('#le').textContent='';
+    b.disabled=true;b.innerHTML='<span class="sp"></span> MEMPROSES…';$('#le').textContent='';
     try{const r=await api('login',{username:u,password:pw.value});if($('#rm').checked)localStorage.setItem('uk_un',u);else localStorage.removeItem('uk_un');S={tok:r.token,user:r.user};localStorage.setItem('uk_tok',r.token);localStorage.setItem('uk_user',JSON.stringify(r.user));home();}
-    catch(err){b.disabled=false;b.textContent='Masuk';$('#le').textContent=err.message;pw.select();}};}
+    catch(err){b.disabled=false;b.textContent='LOGIN';$('#le').textContent=err.message;pw.select();}};}
+function lupaSandi(){alert('Untuk mengatur ulang kata sandi, hubungi admin atau pengawas ujian sekolah Anda.');}
 function bar(extra){return `<div class="top"><b>UjianKu CBT</b><span>${extra||''} ${esc(S.user.nama)} <button class="b2" style="padding:4px 12px" onclick="logout()">Keluar</button></span></div>`;}
 function home(){if(!S.user)return loginView();adminView();}
 function tokenViewOld(msg){view(`${bar()}<div class="wrap"><div class="card hero"><h1>Halo, ${esc(S.user.nama)} 👋</h1><p>Masukkan token ujian dari pengawas untuk mulai.</p></div>
