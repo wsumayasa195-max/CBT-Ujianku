@@ -1,4 +1,4 @@
-window.APP_VER='3.7';
+window.APP_VER='3.8';
 const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const CFG=window.APP_CONFIG||{};let S={tok:localStorage.getItem('uk_tok')||'',user:JSON.parse(localStorage.getItem('uk_user')||'null')},E=null,mon=null;
 async function api(action,data,n){n=n||0;
@@ -92,11 +92,6 @@ function imgHtml(q){return`<div id="qimg">${!q.gambar?'':E.img[q.id]?imgTag(E.im
 async function imgGet(i){const q=E&&E.soal[i];if(!q||!q.gambar||E.img[q.id]||E.imgp[q.id])return;E.imgp[q.id]=1;let ok=false;
   try{const r=await api('gambar',{sesiId:E.sesi.id,soalId:q.id});if(!E)return;E.img[q.id]=r.uri;ok=true;}catch(e){if(E)E.imgp[q.id]=0;}
   const cur=E&&E.soal[E.i],el=$('#qimg');if(cur&&el&&cur.id===q.id)el.innerHTML=ok?imgTag(E.img[q.id]):`<p class="err">Gambar gagal dimuat. <button class="b2" style="padding:2px 10px" onclick="imgGet(E.i)">Muat ulang gambar</button></p>`;}
-
-async function cekVersi(){try{const r=await fetch('./version.json?t='+Date.now(),{cache:'no-store'}),j=await r.json();
-  if(j.v&&j.v!==window.APP_VER&&!E&&!document.querySelector('.upd')){const b=document.createElement('div');b.className='upd';b.innerHTML='Versi baru tersedia ('+j.v+'). <button id="updb">Muat ulang sekarang</button>';document.body.appendChild(b);
-   $('#updb').onclick=async()=>{try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(x=>x.unregister()));const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)));}catch(_){}location.reload();};}}catch(_){}}
-cekVersi();setInterval(cekVersi,600000);
 
 function applyBrand(b){if(!b)return;
  if(b.ikon){document.querySelectorAll('link[rel~=icon],link[rel=apple-touch-icon]').forEach(x=>x.remove());['icon','apple-touch-icon'].forEach(r=>{const l=document.createElement('link');l.rel=r;l.href=b.ikon;document.head.appendChild(l);});document.querySelectorAll('.lg').forEach(e=>{e.textContent='';e.style.background='url('+b.ikon+') center/cover';});}
