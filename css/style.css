@@ -141,3 +141,11 @@ th{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
 .usb2{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:14px 20px;color:#12356b}.uspg{display:flex;gap:4px}
 .usinfo{display:flex;gap:18px;align-items:center;background:#12356b;color:#fff;margin:6px 20px 20px;border-radius:8px;padding:18px 24px}.usinfo hr{border:0;border-top:1px solid rgba(255,255,255,.35);margin:6px 0}.usinfo p{margin:0;font-size:13.5px;opacity:.92}.usi{font-size:38px}
 .uso{display:flex;flex-wrap:wrap;gap:4px;min-width:170px;max-width:230px}
+
+/* ===== Footer berkilau & bergerak (v3.8) ===== */
+.ft{position:relative;overflow:hidden;color:#fff!important;border-top:0;background:linear-gradient(100deg,#0b2f7a,#1F4FD8,#3b6cf0,#1F4FD8,#0b2f7a);background-size:300% 100%;animation:ftg 9s ease-in-out infinite}
+.ft::after{content:"";position:absolute;top:0;bottom:0;width:26%;left:-40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.38),transparent);transform:skewX(-20deg);animation:fts 5s ease-in-out infinite;pointer-events:none}
+.ft span{position:relative;z-index:1}.ft .dot{background:#4ade80;box-shadow:0 0 8px #4ade80}
+@keyframes ftg{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes fts{0%{left:-40%}65%,100%{left:130%}}
+@media (prefers-reduced-motion:reduce){.ft,.ft::after{animation:none}}
